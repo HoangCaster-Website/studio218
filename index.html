@@ -1,230 +1,127 @@
-<!DOCTYPE html>
+﻿<!doctype html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Studio 218 – Beauty · Nails · Lashes · Café</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Didact+Gothic&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg: #f5ede7;
-      --bg2: #ede0d8;
-      --brown: #a07060;
-      --brown-dark: #7a5040;
-      --brown-light: #c9a898;
-      --text: #6b4a3a;
-      --text-light: #a08878;
-    }
-
-    html, body {
-      width: 100%;
-      min-height: 100vh;
-      background: var(--bg);
-      font-family: 'Didact Gothic', sans-serif;
-      color: var(--text);
-      overflow-x: hidden;
-    }
-
-    /* ── NOISE TEXTURE OVERLAY ── */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* ── LIGHT RAY ── */
-    .light-ray {
-      position: fixed;
-      top: -20vh;
-      right: -10vw;
-      width: 60vw;
-      height: 120vh;
-      background: linear-gradient(135deg, rgba(255,240,230,0.45) 0%, transparent 60%);
-      transform: rotate(-15deg);
-      pointer-events: none;
-      z-index: 0;
-    }
-    .light-ray2 {
-      position: fixed;
-      bottom: -20vh;
-      left: -5vw;
-      width: 40vw;
-      height: 80vh;
-      background: linear-gradient(315deg, rgba(255,235,220,0.25) 0%, transparent 60%);
-      transform: rotate(-10deg);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* ── HERO ── */
-    .hero {
-      position: relative;
-      z-index: 1;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 3rem 2rem;
-    }
-
-    .logo-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0;
-      animation: fadeUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .studio-text {
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 300;
-      font-size: clamp(2.5rem, 8vw, 5.5rem);
-      letter-spacing: 0.35em;
-      color: var(--brown);
-      line-height: 1;
-      margin-bottom: -0.15em;
-    }
-
-    .number-text {
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 400;
-      font-size: clamp(7rem, 28vw, 18rem);
-      color: var(--brown);
-      line-height: 0.82;
-      letter-spacing: -0.02em;
-      position: relative;
-    }
-
-    /* Swash on the 2 */
-    .number-text .swash {
-      display: inline-block;
-      font-style: italic;
-      font-weight: 300;
-    }
-
-    .tagline {
-      font-family: 'Didact Gothic', sans-serif;
-      font-size: clamp(0.65rem, 2vw, 0.85rem);
-      letter-spacing: 0.28em;
-      color: var(--brown-light);
-      text-transform: uppercase;
-      margin-top: 1.8rem;
-      animation: fadeUp 1.2s 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .tagline span {
-      margin: 0 0.6em;
-      color: var(--brown);
-    }
-
-    /* ── CTA BUTTON ── */
-    .cta-wrap {
-      margin-top: 3.5rem;
-      animation: fadeUp 1.2s 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .cta-btn {
-      display: inline-block;
-      padding: 0.85rem 2.8rem;
-      border: 1px solid var(--brown-light);
-      color: var(--brown-dark);
-      font-family: 'Didact Gothic', sans-serif;
-      font-size: 0.72rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      text-decoration: none;
-      border-radius: 0;
-      transition: background 0.3s, color 0.3s, border-color 0.3s;
-      cursor: pointer;
-      background: transparent;
-    }
-
-    .cta-btn:hover {
-      background: var(--brown);
-      color: #fff;
-      border-color: var(--brown);
-    }
-
-    /* ── PREISLISTE LINK ── */
-    .nav-pill {
-      display: inline-block;
-      margin-top: 1.2rem;
-      font-size: 0.7rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--text-light);
-      text-decoration: none;
-      border-bottom: 1px solid var(--brown-light);
-      padding-bottom: 2px;
-      transition: color 0.2s;
-    }
-    .nav-pill:hover { color: var(--brown-dark); }
-
-    /* ── DIVIDER LINE ── */
-    .divider {
-      width: 1px;
-      height: 60px;
-      background: var(--brown-light);
-      margin: 2.5rem auto 0;
-      opacity: 0.5;
-      animation: fadeUp 1.2s 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    /* ── FOOTER ── */
-    .footer {
-      position: relative;
-      z-index: 1;
-      text-align: center;
-      padding: 2rem;
-      font-size: 0.68rem;
-      letter-spacing: 0.15em;
-      color: var(--brown-light);
-      text-transform: uppercase;
-    }
-
-    /* ── KEYFRAMES ── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(28px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ── MOBILE ── */
-    @media (max-width: 480px) {
-      .tagline { letter-spacing: 0.15em; }
-      .studio-text { letter-spacing: 0.2em; }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Studio 218 · Beauty, Nails, Lashes &amp; Café · Hufelandstraße 33, 10407 Berlin">
+  <title>Studio218</title>
+  <link rel="icon" href="assets/favicon.webp" type="image/webp">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
 </head>
 <body>
-  <div class="light-ray"></div>
-  <div class="light-ray2"></div>
+  <div class="site">
+    <header class="site-header">
+      <div class="layout">
+        <h1 class="wordmark"><span>STUDIO&nbsp;</span><span>218&nbsp;</span></h1>
+        <div class="social">
+          <a class="social-icon facebook" href="https://www.facebook.com/share/1MJfFtBa25/?mibextid=wwXIfr" aria-label="Facebook"></a>
+          <a class="social-icon instagram" href="https://www.instagram.com/studio218_berlin?igsh=MTI5OWhmZzc2cHMzZw==" aria-label="Instagram"></a>
+          <span class="social-icon twitter" aria-hidden="true"></span>
+          <span class="social-icon email" aria-hidden="true"></span>
+          <span class="social-icon globe" aria-hidden="true"></span>
+        </div>
+      </div>
+    </header>
 
-  <section class="hero">
-    <div class="logo-wrap">
-      <div class="studio-text">STUDIO</div>
-      <div class="number-text"><span class="swash">2</span>18</div>
-    </div>
+    <main>
+      <section class="hero" aria-label="Studio 218 · Beauty, Nails, Lashes &amp; Café">
+        <div class="layout">
+          <p class="hero-tagline">Deine Schönheit. Dein Moment. Dein Studio.</p>
+        </div>
+      </section>
 
-    <p class="tagline">
-      Beauty <span>·</span> Nails <span>·</span> Lashes <span>·</span> Café
-    </p>
+      <section class="services" aria-labelledby="services-title">
+        <h2 class="section-title shadow-title scale-on-hover" id="services-title">Unsere Services</h2>
+        <div class="services-grid">
+          <article class="service-card service-nails scale-on-hover">
+            <img src="assets/nail-service.jpg" alt="" loading="lazy">
+            <h3>Nägel</h3>
+          </article>
+          <article class="service-card service-lashes scale-on-hover">
+            <img src="b423c801-773d-4648-a0bd-95d8f7fe9c25.png" alt="" loading="lazy">
+            <h3>Wimpern</h3>
+          </article>
+          <article class="service-card service-cafe scale-on-hover">
+            <img src="0070085de8fe349533d60b63e2959c0f.jpg" alt="" loading="lazy">
+            <h3>Café</h3>
+          </article>
+        </div>
+      </section>
 
-    <div class="cta-wrap">
-      <a href="preisliste.html" class="cta-btn">Preisliste ansehen</a>
-    </div>
+      <section class="welcome" aria-labelledby="welcome-title">
+        <h2 class="section-title scale-on-hover" id="welcome-title" data-reveal="down">Willkommen bei STUDIO 218</h2>
+        <p class="welcome-copy">
+          Studio 218 ist ein moderner Beauty-Salon für Nägel, Wimpern und Entspannung.<br>
+          Wir verbinden ästhetisches Design mit hochwertigen Behandlungen und schaffen so ein ruhiges und luxuriöses Erlebnis.
+        </p>
+        <div class="gallery-grid">
+          <article class="gallery-card gallery-salon" data-reveal="up">
+            <div class="gallery-content scale-on-hover">
+              <div class="gallery-caption">
+                <h3>Unser Salon</h3>
+                <p>Ein stilvoller Ort im Herzen der Stadt – hier treffen Schönheit und Entspannung aufeinander.</p>
+              </div>
+              <div class="gallery-photo"><img src="1.jpg" alt="Schaufenster von Studio 218" loading="lazy"></div>
+            </div>
+          </article>
+          <article class="gallery-card gallery-stations" data-reveal="up">
+            <div class="gallery-content scale-on-hover">
+              <div class="gallery-caption">
+                <h3>Premium Nail-Stationen</h3>
+                <p>Entwickelt für Komfort, Präzision und hochwertige Nagelbehandlungen.</p>
+              </div>
+              <div class="gallery-photo"><img src="2.jpg" alt="Nagelstationen im Studio" loading="lazy"></div>
+            </div>
+          </article>
+          <article class="gallery-card gallery-reception" data-reveal="up">
+            <div class="gallery-content scale-on-hover">
+              <div class="gallery-caption">
+                <h3>Empfang &amp; Atmosphäre</h3>
+                <p>Genießen Sie eine ruhige und elegante Umgebung, in der Sie sich vom ersten Moment an wohlfühlen.</p>
+              </div>
+              <div class="gallery-photo"><img src="thay anh new.jpg" alt="Empfangsbereich von Studio 218" loading="lazy"></div>
+            </div>
+          </article>
+        </div>
+      </section>
 
-    <div class="divider"></div>
-  </section>
+      <section class="menu" aria-label="Preisliste">
+        <iframe src="menu.html" title="Preisliste und Getränkekarte" loading="lazy"></iframe>
+      </section>
 
-  <footer class="footer">
-    &copy; 2025 Studio 218 &nbsp;·&nbsp; Beauty · Nails · Lashes · Café
-  </footer>
+      <section class="hours" aria-labelledby="hours-title">
+        <h2 class="section-title shadow-title scale-on-hover" id="hours-title" data-reveal="down">Öffnungszeiten</h2>
+        <p class="hours-copy">
+          Montag–Freitag: 10:00-19:30<br>
+          Samstag 10:00-18:00<br>
+          Sonntag Nur Getränke&amp;Café<br>
+          Nur Getränke &amp; Café<br>
+          (Nagel- &amp; Wimpernservice geschlossen)<br>
+          Adresse<br>
+          Hufelandstraße 33<br>
+          10407 Berlin<br>
+          <a href="tel:+493042028920">+49 30 42028920</a>
+        </p>
+      </section>
+
+      <section class="booking" aria-labelledby="booking-title">
+        <h2 class="section-title scale-on-hover" id="booking-title" data-reveal="down">Termin buchen</h2>
+        <p class="booking-copy" data-reveal="left">
+          Gönnen Sie sich einen Moment der Entspannung und Schönheit.<br>
+          Vereinbaren Sie Ihren Termin und genießen Sie hochwertige Nagelpflege in einer ruhigen, ästhetischen Atmosphäre.
+        </p>
+        <div class="booking-actions" data-reveal="bounce">
+          <a class="booking-button" href="https://buchung.treatwell.de/ort/studio218/" aria-label="Jetzt buchen über Treatwell">Jetzt buchen</a>
+          <a class="booking-button" href="https://www.sumupbookings.com/studio218">Über SumUp buchen</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 All Rights Reserved<br>Designed by Hoangcaster</p>
+    </footer>
+  </div>
 </body>
 </html>
